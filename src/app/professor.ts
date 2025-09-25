@@ -1,10 +1,9 @@
-export interface Professor 
+export interface Professors 
 {
     id: number, 
     name: string,
-    description: string,
-    price: number,
-    editora: string,
-    ano: number,
-    autor: string
+    function: string,
+    disciplines: string,
+    salary: string,
+    admissionDate: number,
 }

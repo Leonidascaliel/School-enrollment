@@ -1,19 +1,17 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
-import { Professor } from '../professor';
+import { Professors } from '../professor';
 import { ProductService } from '../product-service';
 
 @Component({
-  selector: 'app-product-component',
+  selector: 'app-professors-component',
   standalone: false,
   templateUrl: './professors-component.html',
   styleUrl: './professors-component.css'
 })
 export class ProfessorsComponent implements OnInit{
 
-// Removed duplicate onClickUpdate method
-
-  professors: Professor[] = [];
+  professor: Professors[] = [];
   formGroupProduct: FormGroup;
   isEditing: boolean = false;
   
@@ -21,47 +19,45 @@ export class ProfessorsComponent implements OnInit{
     this.formGroupProduct = formBuilder.group({
       id: [''],
       name: [''],
-      autor: [''],
-      editora: [''],
-      description: [''],
-      ano: [''],
-      price: [''],
+      function: [''],
+      disciplines: [''],
+      salary: [''],
+      admissionDate: [''],
     })
 
   }
   ngOnInit(): void {
     this.service.getAllProducts().subscribe({
-      next: json => this.professors = json
-    }
-    );
+      next: json => this.professor = json
+    });
   }
   save() {
     this.service.save(this.formGroupProduct.value).subscribe({
       next: json => {
-        this.professors.push(json);
+        this.professor.push(json);
         this.formGroupProduct.reset();
         this.isEditing = false;
       }
     });
   }
 
-  onClickDelete(product: Professor) {
+  onClickDelete(product: Professors) {
     this.service.delete(product).subscribe({
       next: () => {
-        this.professors = this.professors.filter(p => p.id !== product.id);
+        this.professor = this.professor.filter(p => p.id !== product.id);
       }
     });
   }
 
-  onClickUpdate(product: Professor) {
+  onClickUpdate(product: Professors) {
     this.formGroupProduct.setValue(product);
     this.isEditing = true;
   }
   update() {
     this.service.update(this.formGroupProduct.value).subscribe({
-      next: (json: Professor) => {
-        let index = this.professors.findIndex(p => p.id == json.id);
-        this.professors[index] = json;
+      next: (json: Professors) => {
+        let index = this.professor.findIndex(p => p.id == json.id);
+        this.professor[index] = json;
         this.formGroupProduct.reset();
         this.isEditing = false;
       }

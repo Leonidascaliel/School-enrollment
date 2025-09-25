@@ -8,7 +8,7 @@ import { Discipline } from './disciplines';
   providedIn: 'root'
 })
 export class DisciplinesService {
-  apiUrl = "http://localhost:3000/discipline";
+  apiUrl = "http://localhost:3000/Disciplines";
   
   constructor(private http: HttpClient) { }
 

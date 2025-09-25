@@ -1,1 +1,60 @@
-<p>disciplines-component works!</p>
+<div class="container">
+
+  <div class="display-4 text-center">Cadastro de Disciplinas</div>
+
+  <form [formGroup]="formGroupProduct">
+    <div class="mb-3">
+      <label for="inputname" class="form-label">Nome da Disciplina</label>
+      <input formControlName="name" type="text" class="form-control" id="inputname">
+    </div>
+
+    <div class="mb-3">
+      <label for="inputprofessor" class="form-label">Professor</label>
+      <input formControlName="professor" type="text" class="form-control" id="inputprofessor">
+    </div>
+
+    <div class="mb-3">
+      <label for="inputsemester" class="form-label">Semestre</label>
+      <input formControlName="semester" type="text" class="form-control" id="inputsemester">
+    </div>
+
+    <div class="mb-3">
+      <label for="inputworkload" class="form-label">Carga Horária</label>
+      <input formControlName="workload" type="text" class="form-control" id="inputworkload">
+    </div>
+    
+    <button *ngIf="!isEditing" type="submit" class="btn btn-primary" (click)="save()">Salvar</button>
+    <button *ngIf="isEditing" type="submit" class="btn btn-primary" (click)="update()">Atualizar</button>
+
+  </form>
+
+  <div class="display-6 text-center">Disciplinas Cadastradas</div><br>
+  <table class="table">
+    <thead>
+      <tr>
+        <th scope="col">ID</th>
+        <th scope="col">Nome da Disciplina</th>
+        <th scope="col">Professor</th>
+        <th scope="col">Semestre</th>
+        <th scope="col">Carga Horária</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of disciplines">
+        <th scope="row">{{p.id}}</th>
+        <td>{{p.name}}</td>
+        <td>{{p.professor}}</td>
+        <td>{{p.semester}}</td>
+        <td>{{p.workload}}</td>
+        <td>
+          <button type="submit" class="btn btn-danger" (click)="onClickDelete(p)">Excluir</button>
+        </td>
+        <td>
+          <button type="submit" class="btn btn-secondary" (click)="onClickUpdate(p)">Alterar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<br>
+<br>

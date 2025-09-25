@@ -1,36 +1,31 @@
 <div class="container">
 
-  <div class="display-4 text-center">Cadastro de Livros</div>
+  <br><div class="display-4 text-center">Cadastro de Professores</div>
 
   <form [formGroup]="formGroupProduct">
     <div class="mb-3">
-      <label for="inputname" class="form-label">Nome do Livro</label>
+      <label for="inputname" class="form-label">Nome Completo</label>
       <input formControlName="name" type="text" class="form-control" id="inputname">
     </div>
 
     <div class="mb-3">
-      <label for="inputdescription" class="form-label">Descrição</label>
-      <input formControlName="description" type="text" class="form-control" id="inputdescription">
+      <label for="inputfunction" class="form-label">Função</label>
+      <input formControlName="function" type="text" class="form-control" id="inputfunction">
     </div>
 
     <div class="mb-3">
-      <label for="inputprice" class="form-label">Preço</label>
-      <input formControlName="price" type="text" class="form-control" id="inputprice">
+      <label for="inputdisciplines" class="form-label">Disciplinas</label>
+      <input formControlName="disciplines" type="text" class="form-control" id="inputdisciplines">
     </div>
 
     <div class="mb-3">
-      <label for="inputeditora" class="form-label">Editora</label>
-      <input formControlName="editora" type="text" class="form-control" id="inputeditora">
+      <label for="inputsalary" class="form-label">Salário</label>
+      <input formControlName="salary" type="text" class="form-control" id="inputsalary">
     </div>
 
     <div class="mb-3">
-      <label for="inputano" class="form-label">Data de Lançamento</label>
-      <input formControlName="ano" type="text" class="form-control" id="inputano">
-    </div>
-
-    <div class="mb-3">
-      <label for="inputautor" class="form-label">Autor</label>
-      <input formControlName="autor" type="text" class="form-control" id="inputautor">
+      <label for="inputadmissionDate" class="form-label">Data de Admissão</label>
+      <input formControlName="admissionDate" type="text" class="form-control" id="inputadmissionDate">
     </div>
     
     <button *ngIf="!isEditing" type="submit" class="btn btn-primary" (click)="save()">Salvar</button>
@@ -38,26 +33,26 @@
 
   </form>
 
-  <div class="display-4 text-center">Livros Cadastrados</div><br>
+  <div class="display-6 text-center">Docentes Cadastrados</div><br>
   <table class="table">
     <thead>
       <tr>
         <th scope="col">ID</th>
-        <th scope="col">Título</th>
-        <th scope="col">Autor</th>
-        <th scope="col">Ano</th>
-        <th scope="col">Editora</th>
-        <th scope="col">Gênero</th>
+        <th scope="col">Nome Completo</th>
+        <th scope="col">Função</th>
+        <th scope="col">Disciplinas</th>
+        <th scope="col">Salário</th>
+        <th scope="col">Data de Admissão</th>
       </tr>
     </thead>
     <tbody>
-      <tr *ngFor="let p of professors">
+      <tr *ngFor="let p of professor">
         <th scope="row">{{p.id}}</th>
         <td>{{p.name}}</td>
-        <td>{{p.autor}}</td>
-        <td>{{p.ano}}</td>
-        <td>{{p.editora}}</td>
-        <td>{{p.description}}</td>
+        <td>{{p.function}}</td>
+        <td>{{p.disciplines}}</td>
+        <td>{{p.salary}}</td>
+        <td>{{p.admissionDate}}</td>
         <td>
           <button type="submit" class="btn btn-danger" (click)="onClickDelete(p)">Excluir</button>
         </td>

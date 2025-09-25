@@ -1,29 +1,27 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs/internal/Observable';
-import { ProfessorsComponent } from './professors-component/professors-component';
-import { DisciplinesComponent } from './disciplines-component/disciplines-component';
-import { Professor } from './professor';
+import { Professors } from './professor';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ProductService {
-  apiUrl = "http://localhost:3000/products";
+  apiUrl = "http://localhost:3000/Professor";
   
   constructor(private http: HttpClient) { }
 
-  getAllProducts(): Observable<Professor[]>{
-    return this.http.get<Professor[]>(this.apiUrl);
+  getAllProducts(): Observable<Professors[]>{
+    return this.http.get<Professors[]>(this.apiUrl);
   }
-  save(product: Professor): Observable<Professor>{
-    return this.http.post<Professor>(this.apiUrl, product);
+  save(product: Professors): Observable<Professors>{
+    return this.http.post<Professors>(this.apiUrl, product);
   }
-  delete(product: Professor): Observable<Professor>{
-    return this.http.delete<Professor>(`${this.apiUrl}/${product.id}`);
+  delete(product: Professors): Observable<Professors>{
+    return this.http.delete<Professors>(`${this.apiUrl}/${product.id}`);
   }
-  update(product: Professor): Observable<Professor>{
-    return this.http.put<Professor>(`${this.apiUrl}/${product.id}`, product);
+  update(product: Professors): Observable<Professors>{
+    return this.http.put<Professors>(`${this.apiUrl}/${product.id}`, product);
   } 
 }
 
