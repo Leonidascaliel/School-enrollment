@@ -23,6 +23,7 @@ export class ProfessorsComponent implements OnInit{
       disciplines: [''],
       salary: [''],
       admissionDate: [''],
+      telephone: [''],
     })
 
   }

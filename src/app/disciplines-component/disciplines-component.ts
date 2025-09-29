@@ -24,9 +24,11 @@ export class DisciplinesComponent implements OnInit{
       professor: [''],
       semester: [''],
       workload: [''],
+      turn: ['']
     })
 
   }
+
   ngOnInit(): void {
     this.service.getAllProducts().subscribe({
       next: json => this.disciplines = json

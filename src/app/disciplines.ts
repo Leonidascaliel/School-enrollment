@@ -5,4 +5,5 @@ export interface Discipline
     professor: string,
     semester: string,
     workload: string,
+    turn: string,
 }

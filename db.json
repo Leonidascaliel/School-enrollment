@@ -1,12 +1,8 @@
 {
-  "Disciplines": [
-    {
-      "id": 1,
-      "name": "aa",
-      "professor": "a",
-      "semester": "a",
-      "workload": "a"
-    }
-  ],
-  "Professor": []
+  "Disciplines": [],
+  "Professor": [],
+  "assets": [
+    "src/favicon.ico",
+    "src/assets"
+  ]
 }

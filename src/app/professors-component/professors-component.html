@@ -1,6 +1,7 @@
 <div class="container">
 
-  <br><div class="display-4 text-center">Cadastro de Professores</div>
+  <br>
+  <div class="display-4 text-center">Cadastro de Professores</div>
 
   <form [formGroup]="formGroupProduct">
     <div class="mb-3">
@@ -14,8 +15,8 @@
     </div>
 
     <div class="mb-3">
-      <label for="inputdisciplines" class="form-label">Disciplinas</label>
-      <input formControlName="disciplines" type="text" class="form-control" id="inputdisciplines">
+      <label for="inputtelephone" class="form-label">Telefone</label>
+      <input formControlName="telephone" type="text" class="form-control" id="inputtelephone">
     </div>
 
     <div class="mb-3">
@@ -27,41 +28,62 @@
       <label for="inputadmissionDate" class="form-label">Data de Admissão</label>
       <input formControlName="admissionDate" type="text" class="form-control" id="inputadmissionDate">
     </div>
-    
-    <button *ngIf="!isEditing" type="submit" class="btn btn-primary" (click)="save()">Salvar</button>
-    <button *ngIf="isEditing" type="submit" class="btn btn-primary" (click)="update()">Atualizar</button>
+    <br>
+    <div class="form-check">
+      <div class="form-check">
+        <input class="form-check-input" type="radio" formControlName="disciplines" id="disciplines1"
+          value="Engenharia de Software">
+        <label class="form-check-label" for="disciplines1">
+          Engenharia de Software
+        </label>
+      </div><br>
+      <div class="form-check">
+        <input class="form-check-input" type="radio" formControlName="disciplines" id="disciplines2"
+          value="Banco de Dados">
+        <label class="form-check-label" for="disciplines2">
+          Banco de Dados
+        </label>
+      </div><br>
+      <div class="form-check">
+        <input class="form-check-input" type="radio" formControlName="disciplines" id="disciplines3"
+          value="Redes de Computadores">
+        <label class="form-check-label" for="disciplines3">
+          Redes de Computadores
+        </label>
+      </div><br>
+      <div class="form-check">
+        <input class="form-check-input" type="radio" formControlName="disciplines" id="disciplines4"
+          value="Programação Web">
+        <label class="form-check-label" for="disciplines4">
+          Programação Web
+        </label>
+      </div>
+      <br>
 
-  </form>
+      <button *ngIf="!isEditing" type="submit" class="btn btn-primary" (click)="save()">Salvar</button>
+      <button *ngIf="isEditing" type="submit" class="btn btn-primary" (click)="update()">Atualizar</button>
 
-  <div class="display-6 text-center">Docentes Cadastrados</div><br>
-  <table class="table">
-    <thead>
-      <tr>
-        <th scope="col">ID</th>
-        <th scope="col">Nome Completo</th>
-        <th scope="col">Função</th>
-        <th scope="col">Disciplinas</th>
-        <th scope="col">Salário</th>
-        <th scope="col">Data de Admissão</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr *ngFor="let p of professor">
-        <th scope="row">{{p.id}}</th>
-        <td>{{p.name}}</td>
-        <td>{{p.function}}</td>
-        <td>{{p.disciplines}}</td>
-        <td>{{p.salary}}</td>
-        <td>{{p.admissionDate}}</td>
-        <td>
-          <button type="submit" class="btn btn-danger" (click)="onClickDelete(p)">Excluir</button>
-        </td>
-        <td>
-          <button type="submit" class="btn btn-secondary" (click)="onClickUpdate(p)">Alterar</button>
-        </td>
-      </tr>
-    </tbody>
-  </table>
-</div>
-<br>
-<br>
+      <br>
+      <div class="display-6 text-center">Docentes Cadastrados</div><br>
+      <div class="row">
+        <div *ngFor="let p of professor" class="col-md-4">
+          <div class="card shadow mt-3" style="width: 300px;">
+            <img src="/img/professor.jpg" class="card-img-top" alt="Foto Professor">
+            <div class="card-body">
+              <h5 class="card-title">{{ p.name }}</h5>
+              <p class="card-text">
+                <strong>ID:</strong> {{ p.id }}<br>
+                <strong>Função:</strong> {{ p.function }}<br>
+                <strong>Telefone:</strong> {{ p.telephone }}<br>
+                <strong>Salário:</strong> {{ p.salary }}<br>
+                <strong>Data de Admissão:</strong> {{ p.admissionDate }}<br>
+                <strong>Disciplinas:</strong> {{ p.disciplines }}<br>
+              </p>
+              <button type="submit" class="btn btn-secondary" (click)="onClickUpdate(p)">Alterar</button>
+              <button type="submit" class="btn btn-danger" (click)="onClickDelete(p)">Excluir</button>
+            </div>
+          </div>
+          <br>
+          <br>
+          <br>
+          

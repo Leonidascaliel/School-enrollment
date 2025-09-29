@@ -22,6 +22,29 @@
       <label for="inputworkload" class="form-label">Carga Horária</label>
       <input formControlName="workload" type="text" class="form-control" id="inputworkload">
     </div>
+
+    <div class="form-check">
+        <input class="form-check-input" type="radio" formControlName="turn" id="manha"
+          value="Manhã">
+        <label class="form-check-label" for="manha">
+          Manhã
+        </label>
+      </div><br>
+      <div class="form-check">
+        <input class="form-check-input" type="radio" formControlName="turn" id="tarde"
+          value="Tarde">
+        <label class="form-check-label" for="tarde">
+          Tarde
+        </label>
+      </div><br>
+      <div class="form-check">
+        <input class="form-check-input" type="radio" formControlName="turn" id="noite"
+          value="Noite">
+        <label class="form-check-label" for="noite">
+          Noite
+        </label>
+      </div>
+      <br>
     
     <button *ngIf="!isEditing" type="submit" class="btn btn-primary" (click)="save()">Salvar</button>
     <button *ngIf="isEditing" type="submit" class="btn btn-primary" (click)="update()">Atualizar</button>
@@ -29,32 +52,24 @@
   </form>
 
   <div class="display-6 text-center">Disciplinas Cadastradas</div><br>
-  <table class="table">
-    <thead>
-      <tr>
-        <th scope="col">ID</th>
-        <th scope="col">Nome da Disciplina</th>
-        <th scope="col">Professor</th>
-        <th scope="col">Semestre</th>
-        <th scope="col">Carga Horária</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr *ngFor="let p of disciplines">
-        <th scope="row">{{p.id}}</th>
-        <td>{{p.name}}</td>
-        <td>{{p.professor}}</td>
-        <td>{{p.semester}}</td>
-        <td>{{p.workload}}</td>
-        <td>
-          <button type="submit" class="btn btn-danger" (click)="onClickDelete(p)">Excluir</button>
-        </td>
-        <td>
-          <button type="submit" class="btn btn-secondary" (click)="onClickUpdate(p)">Alterar</button>
-        </td>
-      </tr>
-    </tbody>
-  </table>
-</div>
-<br>
-<br>
+  <br>
+  <div class="row">
+    <div *ngFor="let p of disciplines" class="col-md-4">
+      <div class="card shadow mt-3" style="width: 300px;">
+        <img src="/img/disciplina.jpg" class="card-img-top" alt="Foto Disciplina">
+        <div class="card-body">
+          <h5 class="card-title">{{ p.name }}</h5>
+          <p class="card-text">
+            <strong>ID:</strong> {{ p.id }}<br>
+            <strong>Professor:</strong> {{ p.professor }}<br>
+            <strong>Semestre:</strong> {{ p.semester }}<br>
+            <strong>Carga Horária:</strong> {{ p.workload }}<br>
+            <strong>Turno:</strong> {{ p.turn }}<br>
+          </p>
+      <button type="submit" class="btn btn-secondary" (click)="onClickUpdate(p)">Alterar</button>
+      <button type="submit" class="btn btn-danger" (click)="onClickDelete(p)">Excluir</button>
+    </div>
+  </div>
+  <br>
+  <br>
+  <br>
